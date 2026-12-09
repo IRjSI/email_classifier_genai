@@ -86,7 +86,14 @@ prompt = ChatPromptTemplate.from_messages([
     ),
     (
         "human",
-        "Classify this email:\n{email}"
+        """
+            Classify this email:\n{email}
+            Also provide a confidence score between 0 and 1
+            representing your confidence in the classification.
+
+            Use lower values when the email is ambiguous
+            or insufficient information is available.
+        """
     )
 ])
 

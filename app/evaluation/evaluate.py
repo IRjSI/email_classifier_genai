@@ -1,42 +1,69 @@
 import json
-from src.classifier import classify_email
+import pandas as pd
 
-with open("data/evaluation_emails.json") as f:
+from src.graph import email_graph
+
+
+with open("evaluation/dataset.json") as f:
     dataset = json.load(f)
 
-category_correct = 0
-priority_correct = 0
+
+results = []
 
 for item in dataset:
-    
-    prediction = classify_email(item["email"])
 
-    category_match = (prediction.category == item["expected_category"])
+    output = email_graph.invoke({
+        "email": item["email"]
+    })
 
-    priority_match = (prediction.priority == item["expected_priority"])
+    analysis = output.get("analysis")
 
-    if not priority_match:
-        print("\nMISCLASSIFICATION")
-        print("Email:", item["email"])
-        print("Expected:", item["expected_priority"])
-        print("Predicted:", prediction.priority)
-        print("Explanation:", prediction.explanation)
+    if analysis is None:
+        print(f"Email {item['id']} failed:", output.get("error"))
+        continue
 
-    category_correct += category_match
-    priority_correct += priority_match
+    classification = analysis.classification
+    intent = analysis.intent
 
-    print(f"\nEmail ID: {item['id']}")
-    print("Predicted:", prediction.category, prediction.priority)
-    print("Expected:", item["expected_category"], item["expected_priority"])
+    results.append({
+        "id": item["id"],
+
+        "category_correct":
+            classification.category == item["expected_category"],
+
+        "priority_correct":
+            classification.priority == item["expected_priority"],
+
+        "intent_correct":
+            intent.intent == item["expected_intent"],
+
+        "action_correct":
+            intent.action_required == item["expected_action_required"],
+
+        "route_correct":
+            output["route"] == item["expected_route"]
+    })
+
+
+df = pd.DataFrame(results)
 
 print("\n--- Evaluation Results ---")
 
-print(
-    "Category Accuracy:",
-    category_correct / len(dataset) * 100
-)
+for column in df.columns:
+    if column.endswith("_correct"):
+        print(
+            column,
+            round(df[column].mean() * 100, 2),
+            "%"
+        )
 
-print(
-    "Priority Accuracy:",
-    priority_correct / len(dataset) * 100
-)
+df.to_csv("evaluation/results.csv", index=False)
+
+total_emails = len(dataset)
+successful = len(results)
+failed = total_emails - successful
+
+print(f"\nTotal emails: {total_emails}")
+print(f"Successful: {successful}")
+print(f"Failed: {failed}")
+print(f"Failure rate: {failed / total_emails * 100:.2f}%")

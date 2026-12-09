@@ -7,22 +7,29 @@ from src.extraction_schema import ExtractedInformation
 prompt = ChatPromptTemplate.from_template("""
     You are an information extraction system.
 
-    Extract relevant information from the email.
+    Extract information from the provided email.
 
-    Extract:
-    - Dates and their associated events
-    - Times and their associated events
-    - Organizations
-    - People
-    - Deadlines and what they apply to
-    - Monetary amounts
-    - Other important details
+    Return ONLY a JSON object containing these exact fields:
+
+    {{
+        "dates": [],
+        "times": [],
+        "organizations": [],
+        "people": [],
+        "deadlines": [],
+        "amounts": [],
+        "important_details": []
+    }}
 
     Rules:
-    1. Extract only information explicitly present.
-    2. Do not invent missing information.
-    3. Preserve the context associated with dates and deadlines.
-    4. Return empty lists when information is absent.
+    1. Every field must be present.
+    2. Every field must contain an array of strings.
+    3. Use empty arrays when information is unavailable.
+    4. Extract only information explicitly present.
+    5. Do not invent information.
+    6. Preserve context associated with dates and deadlines.
+    7. Do NOT return a JSON schema or field definitions.
+    Return extracted email information only.
 
     Email:
     {email}

@@ -20,3 +20,9 @@ class EmailClassification(BaseModel):
     ]
 
     explanation: str = Field(description="Reason behind the classification and priority")
+
+    confidence: float = Field(
+        ge=0,
+        le=1,
+        description="Model-reported confidence in the classification"
+    )

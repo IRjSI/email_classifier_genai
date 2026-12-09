@@ -1,0 +1,363 @@
+
+[
+  {
+    "id": 1,
+    "email": "Subject: Project Report Required\nHi, please send me the updated project report by tomorrow morning. The client meeting is scheduled for Friday.",
+    "expected_category": "work",
+    "expected_priority": "high",
+    "expected_intent": "request",
+    "expected_action_required": true,
+    "expected_route": "action_required"
+  },
+  {
+    "id": 2,
+    "email": "Subject: Team Meeting Rescheduled\nThe weekly team meeting has been moved from 10 AM to 2 PM tomorrow. Please update your calendars.",
+    "expected_category": "work",
+    "expected_priority": "medium",
+    "expected_intent": "notification",
+    "expected_action_required": false,
+    "expected_route": "general"
+  },
+  {
+    "id": 3,
+    "email": "Subject: Production Server Down\nThe production server has been unavailable for the last 20 minutes. Customers are unable to access the platform. Please investigate immediately.",
+    "expected_category": "work",
+    "expected_priority": "urgent",
+    "expected_intent": "request",
+    "expected_action_required": true,
+    "expected_route": "urgent"
+  },
+  {
+    "id": 4,
+    "email": "Subject: Leave Application\nHi, I would like to request leave for December 18 and 19 due to personal commitments. Please approve my request.",
+    "expected_category": "work",
+    "expected_priority": "medium",
+    "expected_intent": "request",
+    "expected_action_required": true,
+    "expected_route": "action_required"
+  },
+  {
+    "id": 5,
+    "email": "Subject: Project Approval\nThe revised project proposal looks good. I have approved the final version. You can proceed with implementation.",
+    "expected_category": "work",
+    "expected_priority": "medium",
+    "expected_intent": "confirmation",
+    "expected_action_required": false,
+    "expected_route": "general"
+  },
+  {
+    "id": 6,
+    "email": "Subject: Feedback on Presentation\nI reviewed your presentation. The introduction is good, but please revise slides 5 through 8 and share the updated version by Thursday.",
+    "expected_category": "work",
+    "expected_priority": "high",
+    "expected_intent": "request",
+    "expected_action_required": true,
+    "expected_route": "action_required"
+  },
+  {
+    "id": 7,
+    "email": "Subject: Office Maintenance\nThe office will remain closed on Saturday due to scheduled maintenance. Normal operations will resume on Monday.",
+    "expected_category": "work",
+    "expected_priority": "low",
+    "expected_intent": "notification",
+    "expected_action_required": false,
+    "expected_route": "general"
+  },
+  {
+    "id": 8,
+    "email": "Subject: Client Complaint\nThe client has reported that the latest delivery contains several incorrect items. Please contact them and resolve the issue before the end of the day.",
+    "expected_category": "work",
+    "expected_priority": "urgent",
+    "expected_intent": "complaint",
+    "expected_action_required": true,
+    "expected_route": "urgent"
+  },
+  {
+    "id": 9,
+    "email": "Subject: Weekend Plans\nHey! Are you free this Saturday? We are planning a small get-together at my place. It would be great if you could join us.",
+    "expected_category": "personal",
+    "expected_priority": "low",
+    "expected_intent": "invitation",
+    "expected_action_required": true,
+    "expected_route": "action_required"
+  },
+  {
+    "id": 10,
+    "email": "Subject: Happy Birthday!\nWishing you a very happy birthday! Hope you have an amazing year ahead filled with happiness and success.",
+    "expected_category": "personal",
+    "expected_priority": "low",
+    "expected_intent": "other",
+    "expected_action_required": false,
+    "expected_route": "general"
+  },
+  {
+    "id": 11,
+    "email": "Subject: Checking In\nHey, it's been a while since we last spoke. How have you been? Let me know how things are going.",
+    "expected_category": "personal",
+    "expected_priority": "low",
+    "expected_intent": "inquiry",
+    "expected_action_required": false,
+    "expected_route": "general"
+  },
+  {
+    "id": 12,
+    "email": "Subject: Dinner Reservation\nI have booked a table for us at 8 PM this Friday. Let me know if you would prefer another restaurant.",
+    "expected_category": "personal",
+    "expected_priority": "low",
+    "expected_intent": "notification",
+    "expected_action_required": false,
+    "expected_route": "general"
+  },
+  {
+    "id": 13,
+    "email": "Subject: Need Your Advice\nI'm considering switching jobs and would really appreciate your advice. Could we talk sometime this week?",
+    "expected_category": "personal",
+    "expected_priority": "medium",
+    "expected_intent": "request",
+    "expected_action_required": true,
+    "expected_route": "action_required"
+  },
+  {
+    "id": 14,
+    "email": "Subject: Payment Successful\nYour payment of Rs. 4,500 has been successfully processed. Transaction ID: TXN782341. Thank you for using our service.",
+    "expected_category": "finance",
+    "expected_priority": "low",
+    "expected_intent": "confirmation",
+    "expected_action_required": false,
+    "expected_route": "general"
+  },
+  {
+    "id": 15,
+    "email": "Subject: Outstanding Invoice\nYour invoice of Rs. 18,500 is due on December 15, 2026. Please complete the payment before the due date to avoid late charges.",
+    "expected_category": "finance",
+    "expected_priority": "high",
+    "expected_intent": "request",
+    "expected_action_required": true,
+    "expected_route": "action_required"
+  },
+  {
+    "id": 16,
+    "email": "Subject: Refund Processed\nYour refund of Rs. 2,300 for order #A7821 has been successfully processed. The amount should reflect in your account within 5 business days.",
+    "expected_category": "finance",
+    "expected_priority": "low",
+    "expected_intent": "confirmation",
+    "expected_action_required": false,
+    "expected_route": "general"
+  },
+  {
+    "id": 17,
+    "email": "Subject: Credit Card Payment Overdue\nYour credit card payment of Rs. 12,000 is overdue. Please make the payment immediately to avoid additional penalties.",
+    "expected_category": "finance",
+    "expected_priority": "urgent",
+    "expected_intent": "request",
+    "expected_action_required": true,
+    "expected_route": "urgent"
+  },
+  {
+    "id": 18,
+    "email": "Subject: Monthly Bank Statement\nYour bank statement for November 2026 is now available. You can download it through your online banking account.",
+    "expected_category": "finance",
+    "expected_priority": "low",
+    "expected_intent": "notification",
+    "expected_action_required": false,
+    "expected_route": "general"
+  },
+  {
+    "id": 19,
+    "email": "Subject: Investment Account Verification\nWe noticed that your investment account requires updated KYC information. Please submit the required documents by December 20, 2026.",
+    "expected_category": "finance",
+    "expected_priority": "high",
+    "expected_intent": "request",
+    "expected_action_required": true,
+    "expected_route": "action_required"
+  },
+  {
+    "id": 20,
+    "email": "Subject: Exclusive Festival Sale!\nEnjoy up to 70% off on selected products this festive season. Shop now and get an additional 10% discount using code FESTIVE10.",
+    "expected_category": "marketing",
+    "expected_priority": "low",
+    "expected_intent": "offer",
+    "expected_action_required": false,
+    "expected_route": "general"
+  },
+  {
+    "id": 21,
+    "email": "Subject: Weekly Technology Newsletter\nHere are this week's top technology stories, product launches, industry updates and developer resources. Read the latest edition on our website.",
+    "expected_category": "marketing",
+    "expected_priority": "low",
+    "expected_intent": "notification",
+    "expected_action_required": false,
+    "expected_route": "general"
+  },
+  {
+    "id": 22,
+    "email": "Subject: Upgrade to Premium\nUpgrade to our premium subscription today and enjoy unlimited storage, priority support and exclusive features. Start your free trial now!",
+    "expected_category": "marketing",
+    "expected_priority": "low",
+    "expected_intent": "offer",
+    "expected_action_required": false,
+    "expected_route": "general"
+  },
+  {
+    "id": 23,
+    "email": "Subject: Don't Miss Our Webinar\nJoin our free webinar on Generative AI applications on December 22, 2026, at 6 PM. Register now to reserve your seat.",
+    "expected_category": "marketing",
+    "expected_priority": "low",
+    "expected_intent": "invitation",
+    "expected_action_required": false,
+    "expected_route": "general"
+  },
+  {
+    "id": 24,
+    "email": "Subject: New Product Launch\nWe are excited to announce the launch of our latest productivity application. Explore its features and discover how it can improve your workflow.",
+    "expected_category": "marketing",
+    "expected_priority": "low",
+    "expected_intent": "notification",
+    "expected_action_required": false,
+    "expected_route": "general"
+  },
+  {
+    "id": 25,
+    "email": "Subject: Password Changed Successfully\nYour account password was successfully changed on December 8, 2026, at 9:45 AM. If you did not make this change, please contact support.",
+    "expected_category": "notifications",
+    "expected_priority": "medium",
+    "expected_intent": "notification",
+    "expected_action_required": false,
+    "expected_route": "general"
+  },
+  {
+    "id": 26,
+    "email": "Subject: New Login Detected\nA new login to your account was detected from an unrecognized device. If this wasn't you, secure your account immediately.",
+    "expected_category": "notifications",
+    "expected_priority": "urgent",
+    "expected_intent": "notification",
+    "expected_action_required": true,
+    "expected_route": "urgent"
+  },
+  {
+    "id": 27,
+    "email": "Subject: Package Shipped\nYour order #ORD4521 has been shipped. Expected delivery: December 13, 2026. You can track your package using the link below.",
+    "expected_category": "notifications",
+    "expected_priority": "low",
+    "expected_intent": "notification",
+    "expected_action_required": false,
+    "expected_route": "general"
+  },
+  {
+    "id": 28,
+    "email": "Subject: Subscription Renewal Reminder\nYour annual subscription will expire on December 30, 2026. Renew before the expiration date to continue using the service without interruption.",
+    "expected_category": "notifications",
+    "expected_priority": "medium",
+    "expected_intent": "notification",
+    "expected_action_required": false,
+    "expected_route": "general"
+  },
+  {
+    "id": 29,
+    "email": "Subject: Storage Limit Reached\nYour cloud storage is almost full. You have used 99% of your available storage. Please review your files to avoid interruptions.",
+    "expected_category": "notifications",
+    "expected_priority": "high",
+    "expected_intent": "notification",
+    "expected_action_required": true,
+    "expected_route": "action_required"
+  },
+  {
+    "id": 30,
+    "email": "Subject: System Maintenance Completed\nThe scheduled maintenance of our platform has been completed successfully. All services are now operational.",
+    "expected_category": "notifications",
+    "expected_priority": "low",
+    "expected_intent": "notification",
+    "expected_action_required": false,
+    "expected_route": "general"
+  },
+  {
+    "id": 31,
+    "email": "Subject: Technical Interview Invitation\nWe are pleased to invite you for a technical interview at Nova Technologies on December 18, 2026, at 11 AM. Please confirm your availability by December 15.",
+    "expected_category": "opportunities",
+    "expected_priority": "high",
+    "expected_intent": "invitation",
+    "expected_action_required": true,
+    "expected_route": "opportunities"
+  },
+  {
+    "id": 32,
+    "email": "Subject: Summer Internship Applications\nOur summer internship applications are now open. We are looking for students interested in software engineering, artificial intelligence and data science. Apply before January 10, 2027.",
+    "expected_category": "opportunities",
+    "expected_priority": "medium",
+    "expected_intent": "offer",
+    "expected_action_required": false,
+    "expected_route": "opportunities"
+  },
+  {
+    "id": 33,
+    "email": "Subject: Freelance Development Project\nWe are looking for a freelance React developer to work on a short-term project. If you are interested, please share your portfolio and availability.",
+    "expected_category": "opportunities",
+    "expected_priority": "medium",
+    "expected_intent": "offer",
+    "expected_action_required": false,
+    "expected_route": "opportunities"
+  },
+  {
+    "id": 34,
+    "email": "Subject: Job Application Update\nThank you for applying for the Backend Developer position at Vertex Systems. We have reviewed your application and would like to schedule an initial discussion.",
+    "expected_category": "opportunities",
+    "expected_priority": "high",
+    "expected_intent": "invitation",
+    "expected_action_required": true,
+    "expected_route": "opportunities"
+  },
+  {
+    "id": 35,
+    "email": "Subject: Collaboration Proposal\nWe are building an open-source AI research project and would love to collaborate with you. Your experience would be valuable to our team. Let us know if you are interested.",
+    "expected_category": "opportunities",
+    "expected_priority": "medium",
+    "expected_intent": "offer",
+    "expected_action_required": true,
+    "expected_route": "opportunities"
+  },
+  {
+    "id": 36,
+    "email": "Subject: Selected for Next Interview Round\nCongratulations! You have successfully cleared the technical interview. We would like to invite you for the final managerial round scheduled for December 20, 2026.",
+    "expected_category": "opportunities",
+    "expected_priority": "high",
+    "expected_intent": "invitation",
+    "expected_action_required": true,
+    "expected_route": "opportunities"
+  },
+  {
+    "id": 37,
+    "email": "Subject: Your Application Was Not Selected\nThank you for your interest in the Software Engineer position. After careful consideration, we have decided to proceed with other candidates. We wish you success in your job search.",
+    "expected_category": "opportunities",
+    "expected_priority": "low",
+    "expected_intent": "notification",
+    "expected_action_required": false,
+    "expected_route": "opportunities"
+  },
+  {
+    "id": 38,
+    "email": "Subject: Research Assistant Position\nOur research group is looking for a research assistant to contribute to a project involving large language models and information retrieval. Please share your CV if interested.",
+    "expected_category": "opportunities",
+    "expected_priority": "medium",
+    "expected_intent": "offer",
+    "expected_action_required": false,
+    "expected_route": "opportunities"
+  },
+  {
+    "id": 39,
+    "email": "Subject: Internship Interview Availability\nWe would like to arrange an interview for the AI Engineering internship. Could you share your availability for December 16 or December 17, 2026?",
+    "expected_category": "opportunities",
+    "expected_priority": "high",
+    "expected_intent": "inquiry",
+    "expected_action_required": true,
+    "expected_route": "opportunities"
+  },
+  {
+    "id": 40,
+    "email": "Subject: Job Referral\nA colleague has referred you for a Junior Machine Learning Engineer position at DataWorks. The recruitment team may contact you shortly regarding the next steps.",
+    "expected_category": "opportunities",
+    "expected_priority": "medium",
+    "expected_intent": "notification",
+    "expected_action_required": false,
+    "expected_route": "opportunities"
+  }
+]
