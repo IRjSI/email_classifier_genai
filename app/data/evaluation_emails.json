@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "email": "Subject: Interview Invitation\nWe invite you for a technical interview next Monday.",
+    "expected_category": "opportunities",
+    "expected_priority": "high"
+  },
+  {
+    "id": 2,
+    "email": "Subject: Payment Received\nYour payment of Rs. 2500 was successful.",
+    "expected_category": "finance",
+    "expected_priority": "low"
+  },
+  {
+    "id": 3,
+    "email": "Subject: Server Down\nOur production server is currently unavailable. Please investigate immediately.",
+    "expected_category": "work",
+    "expected_priority": "urgent"
+  },
+  {
+    "id": 4,
+    "email": "Subject: Weekly Newsletter\nHere are this week's latest technology articles.",
+    "expected_category": "marketing",
+    "expected_priority": "low"
+  },
+  {
+    "id": 5,
+    "email": "Subject: Meeting Rescheduled\nTomorrow's team meeting has been moved to 4 PM.",
+    "expected_category": "work",
+    "expected_priority": "medium"
+  },
+  {
+    "id": 6,
+    "email": "Subject: Birthday Wishes\nHope you have a wonderful birthday!",
+    "expected_category": "personal",
+    "expected_priority": "low"
+  },
+  {
+    "id": 7,
+    "email": "Subject: Internship Opportunity\nWe are accepting applications for our summer internship program.",
+    "expected_category": "opportunities",
+    "expected_priority": "medium"
+  },
+  {
+    "id": 8,
+    "email": "Subject: Password Changed\nYour account password was successfully changed.",
+    "expected_category": "notifications",
+    "expected_priority": "low"
+  },
+  {
+    "id": 9,
+    "email": "Subject: Invoice Due Tomorrow\nYour outstanding invoice must be paid by tomorrow to avoid penalties.",
+    "expected_category": "finance",
+    "expected_priority": "high"
+  },
+  {
+    "id": 10,
+    "email": "Subject: Urgent Project Approval\nThe client needs your approval on the final proposal before the deadline today.",
+    "expected_category": "work",
+    "expected_priority": "urgent"
+  }
+]

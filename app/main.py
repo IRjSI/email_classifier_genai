@@ -1,13 +1,13 @@
-from src.classifier import classify_email
+from src.intent_detector import detect_intent
 
 email = """
-Subject: Interview Invitation
+Subject: Project Report
 
-We are pleased to invite you for a
-technical interview this Friday.
-Please confirm your availability.
+Hi, could you send me the latest project
+report by tomorrow? I need it for the
+client meeting.
 """
 
-result = classify_email(email)
+result = detect_intent(email)
 
 print(result)

@@ -4,6 +4,9 @@ from dotenv import load_dotenv
 from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
 
+from src.schemas import EmailClassification
+
+
 load_dotenv()
 
 MODEL_NAME = "openai/gpt-oss-120b"
@@ -14,23 +17,87 @@ llm = ChatGroq(
     temperature=0
 )
 
-prompt = ChatPromptTemplate.from_template("""
-    You are an intelligent email classification system.
+prompt = ChatPromptTemplate.from_messages([
+    (
+        "system",
+        """
+            You are an intelligent email classification system.
 
-    Classify the email into one category:
-    work, personal, finance, marketing,
-    notifications, opportunities.
+            Classify emails into:
+            work, personal, finance, marketing,
+            notifications, opportunities.
 
-    Assign one priority:
-    low, medium, high, urgent.
+            Assign priority:
+            low, medium, high, urgent.
 
-    Email:
-    {email}
+            Use the examples to understand the
+            classification conventions.
+        """
+    ),
+    (
+        "human",
+        """
+            Email:
+            Subject: Your payment was successful
+            Body: We received your payment of Rs. 2000.
+        """
+    ),
+    (
+        "ai",
+        """
+            Category: finance
+            Priority: low
+            Explanation: Payment confirmation.
+        """
+    ),
+    (
+        "human",
+        """
+            Email:
+            Subject: Technical Interview
+            Body: We would like to invite you for an
+            interview next Monday.
+        """
+    ),
+    (
+        "ai",
+        """
+            Category: opportunities
+            Priority: high
+            Explanation: Interview invitation requiring
+            a timely response.    
+        """
+    ),
+    (
+        "human",
+        """
+            Email:
+            Subject: Weekly Newsletter
+            Body: Here are this week's latest articles.
+        """
+    ),
+    (
+        "ai",
+        """
+            Category: marketing
+            Priority: low
+            Explanation: Routine newsletter.
+        """
+    ),
+    (
+        "human",
+        "Classify this email:\n{email}"
+    )
+])
 
-    Return the category and priority with a brief explanation.
-""")
+structured_llm = llm.with_structured_output(
+    EmailClassification,
+    method="json_schema"
+)
 
-chain = prompt | llm
+
+chain = prompt | structured_llm
+
 
 def classify_email(email):
 
@@ -38,4 +105,4 @@ def classify_email(email):
         "email": email
     })
 
-    return response.content
+    return response
