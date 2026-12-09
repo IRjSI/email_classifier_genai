@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "subject": "Interview Invitation",
+    "sender": "hr@example.com",
+    "body": "We are pleased to invite you for a technical interview this Friday."
+  },
+  {
+    "id": 2,
+    "subject": "Payment Confirmation",
+    "sender": "billing@example.com",
+    "body": "Your payment of Rs. 2500 has been successfully received."
+  },
+  {
+    "id": 3,
+    "subject": "Project Report",
+    "sender": "manager@example.com",
+    "body": "Please send me the project report by tomorrow."
+  }
+]
