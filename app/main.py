@@ -1,13 +1,16 @@
-from src.intent_detector import detect_intent
+from src.extractor import extract_information
 
 email = """
-Subject: Project Report
+Subject: Interview Invitation
 
-Hi, could you send me the latest project
-report by tomorrow? I need it for the
-client meeting.
+We are pleased to invite you for a technical
+interview at Acme Technologies on December 15,
+2026, at 11:30 AM.
+
+Please confirm your availability by December 12,
+2026.
 """
 
-result = detect_intent(email)
+result = extract_information(email)
 
 print(result)
